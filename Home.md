@@ -3,7 +3,7 @@ Welcome to the eRTK wiki!
 The purpose of Embedded RealTime Kernel eRTK is giving real time capabilities to Micros when normal tasking with cooperative processing in a large main loop and tens or hundreds of state machines isn't "good enough".
 With a (e)RTK one can give priorities to tasks.
 Important actions like control of an electrical/mechanical process in real time is higher in importance than storing data to an SD Card storage or drawing the graphical elements on a display. 
-There are some real time kernels available but if You don't want them for several reasons you might take eRTK because of its very small needs of ressources and its transparent concept.
+There are some real time kernels available but if You don't want them for several reasons you might take a look at eRTK because of its very small needs of ressources and its transparent concept.
 
 History:
 I developed a real time kernel about 25 Years ago for the at that time popular CPUs Zilog Z80/Z180 and Hitachi HD64180.
@@ -39,3 +39,9 @@ Alternatively the power saving funktions and sleep modes can be used in producti
 
 The most code is written in plain C for AVR GCC, Atmel Studio can be used.
 Some code in assembly language is embedded and needs to be adapted when porting to other MCU types.
+
+Performance and Ressources:
+At a system clock rate of 16MHz on an ATMega256 i get a system load of less than 1% for eRTK.
+Flash usage: less than 4k
+RAM usage: some ten bytes, only when trace is active it will be some hundreds of bytes
+EEPROM usage: 0
