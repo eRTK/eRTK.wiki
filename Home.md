@@ -6,6 +6,7 @@ Important actions like control of an electrical/mechanical process in real time 
 There are some real time kernels available but if You don't want them for several reasons you might take a look at eRTK because of its very small needs of ressources and its transparent concept.
 
 **History:**
+
 I developed a real time kernel about 25 Years ago for the at that time popular CPUs Zilog Z80/Z180 and Hitachi HD64180.
 It was used in an electronic balance for weighing waste containers on lorries. It had to control hydraulic units and steering motors in real time and also to do some communication protocols to periperals like RFID units or intelligent data storage units in real time. A user interface needed to be served too. 
 It provided dynamic priorities, round robin for tasks with same priority and the standard functionalities like semaphores and event flags and a full interrupt driven support for the Z180 peripherals.  
@@ -13,6 +14,7 @@ In 2015 i begun to port it for Atmel AVR ATMega and similar MCUs.
 It seems possible to support the ATxmega family too.
 
 **Goals:**
+
 My plan is to make it configurable for the AVRs first, then going on to other popular chips if needed.
 Until now i am testing on ATMega2560 with 256k Flash, porting to the others seem only to adapt program counter size 24/16Bit and the several timer/conter derivates.
 
@@ -41,6 +43,7 @@ The most code is written in plain C for AVR GCC, Atmel Studio can be used.
 Some code in assembly language is embedded and needs to be adapted when porting to other MCU types.
 
 **Performance and Ressources:**
+
 At a system clock rate of 16MHz on an ATMega256 i get a system load of less than 1% for eRTK.
 * Flash usage: less than 4k
 * RAM usage: some ten bytes, only when trace is active it will be some hundreds of bytes
