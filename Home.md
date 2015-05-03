@@ -40,8 +40,8 @@ Alternatively the power saving funktions and sleep modes can be used in producti
 The most code is written in plain C for AVR GCC, Atmel Studio can be used.
 Some code in assembly language is embedded and needs to be adapted when porting to other MCU types.
 
-Performance and Ressources:
+****Performance and Ressources:
 At a system clock rate of 16MHz on an ATMega256 i get a system load of less than 1% for eRTK.
-Flash usage: less than 4k
-RAM usage: some ten bytes, only when trace is active it will be some hundreds of bytes
-EEPROM usage: 0
+* Flash usage: less than 4k
+* RAM usage: some ten bytes, only when trace is active it will be some hundreds of bytes
+* EEPROM usage: 0
