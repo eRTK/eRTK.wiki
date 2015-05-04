@@ -5,6 +5,8 @@ With a (e)RTK one can give priorities to tasks.
 Important actions like control of an electrical/mechanical process in real time is higher in importance than storing data to an SD Card storage or drawing the graphical elements on a display. 
 There are some real time kernels available but if You don't want them for several reasons you might take a look at eRTK because of its very small needs of ressources and its transparent concept.
 
+***
+
 **History:**
 
 I developed a real time kernel about 25 Years ago for the at that time popular CPUs Zilog Z80/Z180 and Hitachi HD64180.
@@ -13,14 +15,18 @@ It provided dynamic priorities, round robin for tasks with same priority and the
 In 2015 i begun to port it for Atmel AVR ATMega and similar MCUs.
 It seems possible to support the ATxmega family too.
 
+***
+
 **Goals:**
 
 My plan is to make it configurable for the AVRs first, then going on to other popular chips if needed.
 Until now i am testing on ATMega2560 with 256k Flash, porting to the others seem only to adapt program counter size 24/16Bit and the several timer/conter derivates.
 
+***
+
 **Technical Details:**
 
-The operating principle is simple: Highest priority task always runs.
+The operating principle is simple: **Highest priority task always runs.**
 
 And if there are more than one with highest priority and ready to run then they are switched to active one by one in the round robin principle.
 
@@ -30,7 +36,47 @@ A system timer interrupt gives control to the scheduler at a given rate of 1000H
 
 The scheduler holds a chain of task control blocks "tcds" which are forward and backwards chained by pointers.
 
-If a task gets ready for running it will be chain in this at a place chosen by its priority. Highest priority task is first in chain, idle task is always the last one.
+If a task gets ready for running it will be chain in this at a place chosen by its priority. 
+Highest priority task is first in chain, idle task is always the last one.
+
+Principle of ready task list:
+
+Pointer **pTskRdy** is never zero and points to a ready task tcb at least tcd[0]==idle task is there.
+
+If a task gets ready for running it will be chained in that list in fact before a task which smaller priority.
+
+Starting with pTskRdy->tcd[0]->0 it will turn to pTskRdy->tcd[x]->tcd[0]->0 \( if tcd[x].prio>0 \).
+
+If tcd[y].prio > tcd[x].prio it turns to pTskRdy->tcd[y]->tcd[x]->tcd[0]->0 else pTskRdy->tcd[x]->tcd[y]->0.
+And so on.
+
+When scheduler runs it looks if tcd[akttask] is still chained in that list.
+
+If not it takes first entry ( highest prio task always runs ),
+else it looks if the successor has same priority ( round robin ).
+
+If so it takes the successor ( switch to next task in this priority level )
+if not it takes first entry in task queue ( always the one with highest priority ).
+
+**Initial state only with idle task:**
+
+    pTskRdy-->tcd[0]
+              pnext=0
+              pbefore=0
+
+  task2 gets ready to run -> insertat\( this=&tcd[0], new=&tcd[2] \)
+ 
+              new          this
+    pTskRdy-->tcd[2]       tcd[0]
+              pnext------->pnext=0
+              pbefore=0 <--pbefore  
+               
+  task1 gets ready too -> insertat( this=&tcd[0], new=&tcd[1] )
+
+                           new          this
+    pTskRdy-->tcd[2]       tcd[1]       tcd[0]
+              pnext------->pnext------->pnext=0
+              pbefore=0 <--pbefore<-----pbefore
 
 Within the task control blocks there are some further informations like a task timer for getting it suspended for an amount of time.
 
@@ -41,6 +87,8 @@ Alternatively the power saving funktions and sleep modes can be used in producti
 
 The most code is written in plain C for AVR GCC, Atmel Studio can be used.
 Some code in assembly language is embedded and needs to be adapted when porting to other MCU types.
+
+***
 
 **Performance and Ressources:**
 
