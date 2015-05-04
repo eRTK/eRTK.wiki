@@ -50,5 +50,7 @@ At a system clock rate of 16MHz on an ATMega256 i get a system load of less than
 * EEPROM usage: 0
 
 Sample with two Tasks (256 Bytes stack) and 256 words trace buffer on ATMega256
+
 Program Memory Usage 	:	3488 bytes   1,3 % Full
+
 Data Memory Usage 	:	1364 bytes   16,7 % Full
