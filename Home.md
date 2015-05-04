@@ -90,6 +90,16 @@ Some code in assembly language is embedded and needs to be adapted when porting 
 
 ***
 
+**Task switch mechanism:**
+
+Each task has its own stack (normaly 256Bytes). 
+If scheduler does a process suspend the task context e.g. the cpu registers and state are pushed on that stack and finally the stack pointer for that task is noticed.
+The stack pointer of the ready to run task is loaded and process context is restored by loading back the the cpu registers and state from task stack. 
+
+At last a return opcode back to task code is executed and task continues to do its work.
+
+***
+
 **Performance and Ressources:**
 
 At a system clock rate of 16MHz on an ATMega256 i get a system load of less than 1% for eRTK.
