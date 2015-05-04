@@ -45,9 +45,22 @@ Pointer **pTskRdy** is never zero and points to a ready task tcb at least tcd[0]
 
 If a task gets ready for running it will be chained in that list in fact before a task which smaller priority.
 
-Starting with pTskRdy->tcd[0]->0 it will turn to pTskRdy->tcd[x]->tcd[0]->0 \( if tcd[x].prio>0 \).
+Starting with pTskRdy->tcd[0]->0 
 
-If tcd[y].prio > tcd[x].prio it turns to pTskRdy->tcd[y]->tcd[x]->tcd[0]->0 else pTskRdy->tcd[x]->tcd[y]->0.
+it will turn to 
+
+pTskRdy->tcd[x]->tcd[0]->0 \( if tcd[x].prio>0 \).
+
+If tcd[y].prio > tcd[x].prio 
+
+it turns to 
+
+pTskRdy->tcd[y]->tcd[x]->tcd[0]->0 
+
+else 
+
+pTskRdy->tcd[x]->tcd[y]->0.
+
 And so on.
 
 When scheduler runs it looks if tcd[akttask] is still chained in that list.
