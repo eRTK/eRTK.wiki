@@ -46,5 +46,9 @@ Some code in assembly language is embedded and needs to be adapted when porting 
 
 At a system clock rate of 16MHz on an ATMega256 i get a system load of less than 1% for eRTK.
 * Flash usage: less than 4k
-* RAM usage: some ten bytes, only when trace is active it will be some hundreds of bytes
+* RAM usage: some ten bytes, 256 bytes per task and trace memory if used
 * EEPROM usage: 0
+
+Sample with two Tasks (256 Bytes stack) and 256 words trace buffer on ATMega256
+Program Memory Usage 	:	3488 bytes   1,3 % Full
+Data Memory Usage 	:	1364 bytes   16,7 % Full
