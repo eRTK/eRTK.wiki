@@ -125,3 +125,7 @@ Sample with two Tasks (256 Bytes stack) and 256 words trace buffer on ATMega256
 Program Memory Usage 	:	3488 bytes   1,3 % Full
 
 Data Memory Usage 	:	1364 bytes   16,7 % Full
+
+This is for the eRTK kernel only. 
+
+If drivers like uart are used there will be an increase of ressource usage.
