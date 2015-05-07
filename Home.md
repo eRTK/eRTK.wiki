@@ -20,7 +20,7 @@ It seems possible to support the ATxmega family too.
 **Goals:**
 
 My plan is to make it configurable for the AVRs first, then going on to other popular chips if needed.
-Until now i am testing on ATMega2560 with 256k Flash, porting to the others seem only to adapt program counter size 24/16Bit and the several timer/conter derivates.
+Until now i am testing on ATMega2560 with 256k Flash, porting to the others seems only to be an adapt of program counter size 24/16Bit and the several timer/conter derivates.
 
 ***
 
@@ -34,9 +34,9 @@ If the highest priority task gets work done it gives control back to scheduler a
 
 A system timer interrupt gives control to the scheduler at a given rate of 1000Hz, timer granularity is 1ms.
 
-The scheduler holds a chain of task control blocks "tcds" which are forward and backwards chained by pointers.
+The scheduler holds a chain of task control blocks "tcds" which are forward and backward chained by pointers.
 
-If a task gets ready for running it will be chain in this at a place chosen by its priority. 
+If a task gets ready for running it will be chained in this at a place chosen by its priority. 
 Highest priority task is first in chain, idle task is always the last one.
 
 Principle of ready task list:
@@ -129,3 +129,5 @@ Data Memory Usage 	:	1364 bytes   16,7 % Full
 This is for the eRTK kernel only. 
 
 If drivers like uart are used there will be an increase of ressource usage.
+
+If one would save energy the system interrupt rate could be reduced, perhaps 100Hz is enough for mobile or battery driven applications.
