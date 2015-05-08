@@ -20,7 +20,7 @@ It seems possible to support the ATxmega family too.
 **Goals:**
 
 My plan is to make it configurable for the AVRs first, then going on to other popular chips if needed.
-Until now i am testing on ATMega2560 with 256k Flash, porting to the others seems only to be an adapt of program counter size 24/16Bit and the several timer/conter derivates.
+Until now i am testing on ATMega2560 with 256k Flash, porting to the others seems only to be an adapt of program counter size 24/16Bit and the several timer/counter derivates.
 
 ***
 
