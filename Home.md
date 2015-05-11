@@ -34,6 +34,8 @@ If the highest priority task gets work done it gives control back to scheduler a
 
 A system timer interrupt gives control to the scheduler at a given rate of 1000Hz, timer granularity is 1ms.
 
+Asynchronous events like voltage raise on a digital input or character received in an uart or some others can set suspended tasks to ready again without awaiting the next time slice when executing some system calls.
+
 The scheduler holds a chain of task control blocks "tcds" which are forward and backward chained by pointers.
 
 If a task gets ready for running it will be chained in this at a place chosen by its priority. 
@@ -65,7 +67,7 @@ And so on.
 
 When scheduler runs it looks if tcd[akttask] is still chained in that list.
 
-If not it takes first entry ( highest prio task always runs ),
+If not it takes first entry ( **highest prio task always runs** ),
 else it looks if the successor has same priority ( round robin ).
 
 If so it takes the successor ( switch to next task in this priority level )
@@ -93,9 +95,11 @@ if not it takes first entry in task queue ( always the one with highest priority
 
 Within the task control blocks there are some further informations like a task timer for getting it suspended for an amount of time.
 
+System idle time can be measured in 1ms quantities with 1µs resolution.
+
 There is a configurably back trace to see what system load appeared in the last hundreds milliseconds. 
 
-An system overload detector is configurable too, if one wants to guarantee that the embedded system always has some spare cpu cycles.
+A system overload detector is configurable too, if one wants to guarantee that the embedded system always has some spare cpu cycles.
 Alternatively the power saving funktions and sleep modes can be used in production code.
 
 The most code is written in plain C for AVR GCC, Atmel Studio can be used.
@@ -110,6 +114,10 @@ If scheduler does a process suspend the task context e.g. the cpu registers and 
 The stack pointer of the ready to run task is loaded and process context is restored by loading back the the cpu registers and state from task stack. 
 
 At last a return opcode back to task code is executed and task continues to do its work.
+
+Interrupts have to be enabled all the time to guarantee short reaction time. Inside interrupt handlers the interrupt disabled state has to be as short as possible. 
+
+Interrupt disabled actions below 30µs ~8*30==240 machine instructions can be realized.
 
 ***
 
