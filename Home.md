@@ -140,6 +140,8 @@ If drivers like uart are used there will be an increase of ressource usage.
 
 If one would save energy the system interrupt rate could be reduced, perhaps 100Hz is enough for mobile or battery driven applications.
 
+***
+
 **Additional Modules:**
 
 **ADC Sequencer**
