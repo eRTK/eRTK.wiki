@@ -139,3 +139,45 @@ This is for the eRTK kernel only.
 If drivers like uart are used there will be an increase of ressource usage.
 
 If one would save energy the system interrupt rate could be reduced, perhaps 100Hz is enough for mobile or battery driven applications.
+
+**Additional Modules:**
+
+**ADC Sequencer**
+
+One would get some analog measures computed too. 
+The best way was if the channels were computed the same time
+but this isn't possible because of only one AD converter and a channel multiplexer (mux). 
+
+So what can be done is using the highest sample rate and scan some channels one after the others. 
+
+The ADC generates an end of conversion interrupt which can be used for switching to the next channel and start next conversion.
+
+Here are adc control blocks used in which the desired scan rate divisor can be adjusted. 
+The sequencer ist started with system clock (1000Hz) and this is the highest possible adc scan rate for a channel.
+If one need lower the parameter scaler directly gives the clock divisor,
+so with scaler=10 the sample rate would be 100Hz for this channel.
+
+Care must be taken that all conversion times added are smaller than system clock intervall.
+
+So at 104us conversion time only 9 channels in 1ms are possible. 
+
+If more needed incrase adc clock ore reduce precision.
+
+The adc conversion results can be delivered by adc_get() for returning last result directly
+oder adc_wait() with suspending until the next conversion result is ready.
+
+This is usable if e.g. one needs a 100Hz adc scan rate on a signal and wants event driven processing of that
+when conversion is ready:
+
+
+  while( 1 ) {
+
+    val=adc_wait( channel ) {
+
+      process( val );
+
+     }
+
+   }
+
+
