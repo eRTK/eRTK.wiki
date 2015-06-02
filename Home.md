@@ -182,4 +182,31 @@ when conversion is ready:
 
    }
 
+***
+
+**UART**
+
+The asynchronous serial receiver and transmitter units are supported full interrupt driven.
+
+Up to four (Atmega256x) units are supported, enable them by doing a #define UARTx_BAUD.
+
+A #define UART4_BAUD 9600 enables Uart4 with this speed.
+
+Using an open( UART4 ) gives a handle to this which can be used in read/write functions.
+
+In a read a buffer and a number of bytes are required. 
+
+The additional timeout forces this function to return after this time if not enough bytes are read. 
+
+If enough bytes are read it returns immediately. 
+
+If called with a buffer=0 only the receive buffer is cleared, all old bytes are deleted.
+
+A write call returns immediately if the number of bytes to be written fits the transmit buffer. 
+
+If not will suspend until the last subset of bytes to be written fits the buffer. 
+
+The bytes are transported interrupt driven in background.
+
+
 
