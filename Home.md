@@ -182,6 +182,9 @@ when conversion is ready:
 
    }
 
+If a scaler of 0 is set a conversion ist only started if a task has done a adc_wait call on this channel.
+This prevents from unnecessary activity when only conversion at specific times is needed.
+
 ***
 
 **UART**
