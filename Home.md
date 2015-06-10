@@ -1,5 +1,5 @@
 **Welcome to the eRTK wiki!**
-
+[details](http://ertk.github.io/eRTK/)
 The purpose of Embedded RealTime Kernel eRTK is giving real time capabilities to Micros when normal tasking with cooperative processing in a large main loop and tens or hundreds of state machines isn't "good enough".
 With a (e)RTK one can give priorities to tasks.
 Important actions like control of an electrical/mechanical process in real time is higher in importance than storing data to an SD Card storage or drawing the graphical elements on a display. 
