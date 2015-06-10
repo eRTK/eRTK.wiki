@@ -7,7 +7,7 @@ There are some real time kernels available but if You don't want them for severa
 
 ***
 
-[Here source documentation is found](http://ertk.github.io/eRTK/)
+[Here the source documentation is found](http://ertk.github.io/eRTK/)
 
 ***
 
