@@ -50,7 +50,7 @@ Principle of ready task list:
 
 Pointer **pTskRdy** is never zero and points to a ready task tcb at least tcd[0]==idle task is there.
 
-If a task gets ready for running it will be chained in that list in fact before a task which smaller priority.
+If a task gets ready for running it will be chained in that list in fact before a task with smaller priority.
 
 Starting with pTskRdy->tcd[0]->0 
 
