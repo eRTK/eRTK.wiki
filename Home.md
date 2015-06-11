@@ -161,7 +161,7 @@ The ADC generates an end of conversion interrupt which can be used for switching
 
 Here are adc control blocks used in which the desired scan rate divisor can be adjusted. 
 The sequencer ist started with system clock (1000Hz) and this is the highest possible adc scan rate for a channel.
-If one need lower the parameter scaler directly gives the clock divisor,
+If one need lower data rates the parameter scaler directly gives the clock divisor,
 so with scaler=10 the sample rate would be 100Hz for this channel.
 
 Care must be taken that all conversion times added are smaller than system clock intervall.
