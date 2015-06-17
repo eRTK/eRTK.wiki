@@ -18,7 +18,7 @@ I developed a real time kernel about 25 Years ago for the at that time popular C
 It was used in an electronic balance for weighing waste containers on lorries. It had to control hydraulic units and steering motors in real time and also to do some communication protocols to periperals like RFID units or intelligent data storage units in real time. A user interface needed to be served too. 
 It provided dynamic priorities, round robin for tasks with same priority and the standard functionalities like semaphores and event flags and a full interrupt driven support for the Z180 peripherals.  
 In 2015 i begun to port it for Atmel AVR ATMega and similar MCUs.
-It seems possible to support the ATxmega family too.
+It seems possible to support the ATxmega family too (ATxmega384 can be choosen, no tested on real chip yet).
 
 ***
 
