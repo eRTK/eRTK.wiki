@@ -25,7 +25,7 @@ It seems possible to support the ATxmega family too (ATxmega384 can be choosen, 
 **Goals:**
 
 My plan is to make it configurable for the AVRs first, then going on to other popular chips if needed.
-Until now i am testing on ATMega2560 with 256k Flash, porting to the others seems only to be an adapt of program counter size 24/16Bit and the several timer/counter derivates.
+Until now i am testing on ATMega2560 with 256k Flash, porting to the others seems only to be an adopt of program counter size 24/16Bit and the several timer/counter derivates.
 
 ***
 
@@ -33,13 +33,13 @@ Until now i am testing on ATMega2560 with 256k Flash, porting to the others seem
 
 The operating principle is simple: **Highest priority task always runs.**
 
-And if there are more than one with highest priority and ready to run then they are switched to active one by one in the round robin principle.
+And if there are more than one with highest priority and ready to run then they are switched to active one by one in the round robin principle in time slices by system clock frequency.
 
 If the highest priority task gets work done it gives control back to scheduler and the next highest priority task gets the cpu.
 
 A system timer interrupt gives control to the scheduler at a given rate of 1000Hz, timer granularity is 1ms.
 
-Asynchronous events like voltage raise on a digital input or character received in an uart or some others can set suspended tasks to ready again without awaiting the next time slice when executing some system calls.
+Asynchronous events like voltage raise on a digital input or character received in an uart or some others can set suspended tasks to ready again without awaiting the next time slice when executing some system calls before.
 
 The scheduler holds a chain of task control blocks "tcds" which are forward and backward chained by pointers.
 
@@ -114,7 +114,7 @@ Some code in assembly language is embedded and needs to be adapted when porting 
 
 **Task switch mechanism:**
 
-Each task has its own stack (normaly 256Bytes). 
+Each task has its own stack (normaly 256Bytes, 256 Words on ARM). 
 If scheduler does a process suspend the task context e.g. the cpu registers and state are pushed on that stack and finally the stack pointer for that task is noticed.
 The stack pointer of the ready to run task is loaded and process context is restored by loading back the the cpu registers and state from task stack. 
 
@@ -122,7 +122,8 @@ At last a return opcode back to task code is executed and task continues to do i
 
 Interrupts have to be enabled all the time to guarantee short reaction time. Inside interrupt handlers the interrupt disabled state has to be as short as possible. 
 
-Interrupt disabled actions below 30µs ~8*30==240 machine instructions can be realized.
+Interrupt disabled actions below 30µs ~8*30==240 machine instructions (AVR) can be realized,
+ARM should be faster.
 
 ***
 
@@ -149,7 +150,7 @@ If one would save energy the system interrupt rate could be reduced, perhaps 100
 
 **Additional Modules:**
 
-**ADC Sequencer**
+**ADC Sequencer for ATmega**
 
 One would get some analog measures computed too. 
 The best way was if the channels were computed the same time
