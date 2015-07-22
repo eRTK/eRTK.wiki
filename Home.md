@@ -36,8 +36,12 @@ The operating principle is simple: **Highest priority task always runs.**
 
 **Scheduling Algorithm:**
 
+Example:
+
 If there are only two tasks declared with same prio>0 and both are willing to work continuous a time slice switching between them in system clock rate (1ms) will appear. 
+
 task1 runs 1ms, task2 runs 1ms, task1 runs 1ms and so on.
+
 If one of them does a blocking system call like eRTK_wait() it will suspend until the condition is met and the other task will continue to work. If the second does suspend too the next lower task priority will get cpu time, in this example only idle task exist so that will go running until a higher priority task will get ready again. The blocking conditions can be time conditions or release of a semaphore or i/o events like raise of a voltage or receive of a character by a uart or spi.
 
 And if there are more than one task with highest priority and ready to run then they are switched to active one by one in the round robin principle in time slices by system clock frequency.
